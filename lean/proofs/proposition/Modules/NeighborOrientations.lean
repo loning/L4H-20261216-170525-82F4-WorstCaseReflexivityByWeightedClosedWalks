@@ -168,6 +168,5 @@ theorem oriented_parity_at_neighbors {n : ℕ} (hn : 3 ≤ n) (p : Fin n → Pt6
     simp only [ite_eq_right ha.not_gt,ite_eq_left hb]
     omega
 
-#print axioms oriented_parity_at_neighbors
 
 end ReflexivityWalk

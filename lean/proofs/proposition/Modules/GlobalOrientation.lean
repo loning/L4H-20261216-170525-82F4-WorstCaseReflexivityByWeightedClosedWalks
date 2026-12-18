@@ -52,6 +52,5 @@ theorem sideParity_at_cut {n : ℕ} (hn : 3 ≤ n) (p : Fin n → Pt66)
   unfold sideParity
   rw [edgeParity_constant hn p hp hxy hs i _ x (edgeMidpoint_spans p hxy (by omega) i) hx]
 
-#print axioms sideParity_constant
 
 end ReflexivityWalk

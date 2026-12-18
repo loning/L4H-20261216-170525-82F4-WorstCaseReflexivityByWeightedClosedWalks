@@ -66,6 +66,5 @@ theorem scan_eq_of_weight_brackets (n w k : ℕ) (score : (Fin n → Grid66 w) �
         rw [← pow_succ']
         congr 1
 
-#print axioms scan_eq_of_weight_brackets
 
 end ReflexivityWalk

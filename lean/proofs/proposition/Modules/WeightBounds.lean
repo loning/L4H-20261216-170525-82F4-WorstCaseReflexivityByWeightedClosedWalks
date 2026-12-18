@@ -90,7 +90,5 @@ theorem weight66_eq_sum (m b : ℕ) (s : Signs66 (m + 1)) :
   simp_rw [cast_eq]
   rw [← Nat.cast_sum, Int.natAbs_natCast]
 
-#print axioms cyclic_product_eq
-#print axioms weight66_eq_sum
 
 end ReflexivityWalk

@@ -62,6 +62,5 @@ theorem area_sign_parity {m : ℕ} (hm : 2 ≤ m) (p : Fin (m+1) → Pt66)
   · rw [ite_eq_right hp,neg_one_mul] at h
     exact ⟨(neg_pos.mp h).ne,iff_of_false (neg_pos.mp h).not_gt hp⟩
 
-#print axioms area_sign_parity
 
 end ReflexivityWalk

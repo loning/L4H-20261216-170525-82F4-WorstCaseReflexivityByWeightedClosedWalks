@@ -68,6 +68,5 @@ theorem unaffected_stable_at_vertex {n : ℕ} (hn : 2 ≤ n) (p : Fin n → Pt66
   filter_upwards [Filter.eventually_all.mpr local_mem] with z hz
   exact Finset.ext hz
 
-#print axioms unaffected_stable_at_vertex
 
 end ReflexivityWalk

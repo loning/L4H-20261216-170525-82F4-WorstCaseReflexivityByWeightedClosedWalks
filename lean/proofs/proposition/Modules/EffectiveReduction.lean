@@ -4,17 +4,17 @@ namespace ReflexivityWalk
 
 open MvPolynomial
 
-def strictEffectiveBound (m R : ℕ) : Prop :=
+def weakEffectiveBound (m R : ℕ) : Prop :=
   ∀ family : MarginIndex (m+1) → MvPolynomial (PointVariables (m+1)) ℤ,
     (∀ a, (family a).totalDegree ≤ 2) →
     (∀ a u, |(family a).coeff u| ≤ 9) →
     ∀ p : Fin (m+1) → Pt66,
+      (∀ a, 0 ≤ polynomialValue p (family a)) →
       ∃ q : Fin (m+1) → Pt66,
         (∀ i, |(q i).1| ≤ (R : ℝ) ∧ |(q i).2| ≤ (R : ℝ)) ∧
-        ∀ a, (polynomialValue p (family a) < 0 ↔ polynomialValue q (family a) < 0) ∧
-          (0 < polynomialValue p (family a) ↔ 0 < polynomialValue q (family a))
+        ∀ a, 0 ≤ polynomialValue q (family a)
 
-theorem bounded_from_strict_effective (m R : ℕ) (h : strictEffectiveBound m R) :
+theorem bounded_from_weak_effective (m R : ℕ) (h : weakEffectiveBound m R) :
     boundedUnitMargins m R := by
   intro p hp hl
   obtain ⟨scale,_,hg,ht,hs⟩ := unit_margin_scale p hp hl
@@ -35,9 +35,7 @@ theorem bounded_from_strict_effective (m R : ℕ) (h : strictEffectiveBound m R)
     · rw [abs_of_nonpos (le_of_not_gt hh)] at hm
       have hh' : turn66 (r i) (r j) (r k) ≤ -1 := by linarith
       simp [hh, hh']
-  obtain ⟨q,hbox,htransfer⟩ := h poly (marginPolynomial_degree _) (marginPolynomial_coeff _) r
-  have hq : ∀ a, 0 ≤ polynomialValue q (poly a) := fun a =>
-    le_of_not_gt fun he => (not_lt_of_ge (hreal a)) ((htransfer a).1.mpr he)
+  obtain ⟨q,hbox,hq⟩ := h poly (marginPolynomial_degree _) (marginPolynomial_coeff _) r hreal
   obtain ⟨hx,ht⟩ := (marginPolynomial_values (realSigns p) q).mp hq
   refine ⟨q, ?_, hbox, ?_, ?_⟩
   · funext i j k
@@ -62,13 +60,5 @@ theorem bounded_from_strict_effective (m R : ℕ) (h : strictEffectiveBound m R)
     split_ifs at h
     · exact h.trans (le_abs_self _)
     · exact (show 1 ≤ -(turn66 (q i) (q j) (q k)) by linarith).trans (neg_le_abs _)
-
-theorem frozen_from_orientation_and_strict_bound
-    (orient : ∀ m, 2 ≤ m → orientationLaw m)
-    (effective : ∀ m, 2 ≤ m → strictEffectiveBound m (2 ^ (2 ^ (80*(m+1))))) :
-    wishpool_target_prop :=
-  frozen_of_geometry orient fun m hm => bounded_from_strict_effective m _ (effective m hm)
-
-#print axioms frozen_from_orientation_and_strict_bound
 
 end ReflexivityWalk

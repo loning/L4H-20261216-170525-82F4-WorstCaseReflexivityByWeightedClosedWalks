@@ -78,9 +78,6 @@ theorem reflex_reverse {n : ℕ} (p : Fin n → Pt66) :
   simp only [Function.comp_apply, Fin.revPerm_apply, twiceArea_reverse]
   rw [ht, neg_mul_neg]
 
-#print axioms twiceArea_reverse
-#print axioms simple_reverse
-#print axioms reflex_reverse
 
 end ReflexivityWalk
 
@@ -101,6 +98,5 @@ theorem exists_positive_minimizer {n : ℕ} (p : Fin n → Pt66) (k : ℕ)
       rw [reflex_reverse, hr]
   · exact ⟨σ,hs,hp,hr⟩
 
-#print axioms exists_positive_minimizer
 
 end ReflexivityWalk

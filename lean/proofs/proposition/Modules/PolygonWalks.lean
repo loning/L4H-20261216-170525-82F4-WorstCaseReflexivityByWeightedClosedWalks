@@ -82,6 +82,5 @@ theorem total66_polygon_weights (m b : ℕ) (s : Signs66 (m + 1))
     _ = _ := Fintype.sum_equiv (compatibleWalkEquiv (m + 1)) _ _
       fun w => congrArg weight (compatible_walk_eq w.val w.property.2)
 
-#print axioms total66_polygon_weights
 
 end ReflexivityWalk

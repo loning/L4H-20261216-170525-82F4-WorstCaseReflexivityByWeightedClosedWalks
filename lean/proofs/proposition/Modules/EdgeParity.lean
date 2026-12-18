@@ -32,14 +32,16 @@ theorem edgeParity_constant {n : ℕ} (hn : 3 ≤ n) (p : Fin n → Pt66)
       exact ⟨Or.inl, fun hr => hr.elim id (fun hr => (hr.1.not_ge (hr.2.le.trans h)).elim)⟩
     · rw [min_eq_right h,max_eq_left h]
       exact ⟨Or.inr, fun hr => hr.elim (fun hr => (hr.1.not_ge (hr.2.le.trans h)).elim) id⟩
-  apply IsPreconnected.constant (s := I) isPreconnected_Ioo _ ((hi x).mpr hx) ((hi y).mpr hy)
-  intro z hz
-  have h := edgeParity_locally hn p hp hxy hs i z ((hi z).mp hz)
-  have hc : ContinuousAt (fun _ : ℝ => edgeParity p i z) z := continuousAt_const
-  have he : (fun _ : ℝ => edgeParity p i z) =ᶠ[𝓝 z] edgeParity p i :=
-    h.mono (fun _ hh => hh.symm)
-  exact (hc.congr he).continuousWithinAt
+  have hcont : ContinuousOn (edgeParity p i) I := by
+    intro z hz
+    have h := edgeParity_locally hn p hp hxy hs i z ((hi z).mp hz)
+    have hc : ContinuousAt (fun _ : ℝ => edgeParity p i z) z := continuousAt_const
+    have he : (fun _ : ℝ => edgeParity p i z) =ᶠ[𝓝 z] edgeParity p i :=
+      h.mono (fun _ hh => hh.symm)
+    exact (hc.congr he).continuousWithinAt
+  have hsub := (isPreconnected_Ioo.image _ hcont).subsingleton
+  exact hsub (Set.mem_image_of_mem _ ((hi x).mpr hx)) (Set.mem_image_of_mem _ ((hi y).mpr hy))
 
-#print axioms edgeParity_constant
+
 
 end ReflexivityWalk

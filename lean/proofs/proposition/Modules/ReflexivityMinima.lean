@@ -75,8 +75,5 @@ theorem grid_general {n w : ℕ} (hn : 3 ≤ n) (q : Fin n → Grid66 w)
   have hk' : k ≠ i ∧ k ≠ j := by simpa using hk
   exact hturn i j k hnij (Ne.symm hk'.1) (Ne.symm hk'.2) (by rw [he]; simp [turn66])
 
-#print axioms minimum_exists
-#print axioms minimum_reindex
-#print axioms grid_general
 
 end ReflexivityWalk

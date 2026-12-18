@@ -59,6 +59,5 @@ theorem marginPolynomial_coeff {m : ℕ} (s : Signs66 (m+1)) (a : MarginIndex (m
     constructor <;> linarith
   · simp
 
-#print axioms marginPolynomial_coeff
 
 end ReflexivityWalk

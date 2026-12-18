@@ -54,6 +54,5 @@ theorem weight66_bounds (m w : ℕ) (s : Signs66 (m + 1)) (r : ℕ)
         rw [pow_succ, mul_comm (b ^ (2 * r))]
         exact Nat.mul_lt_mul_of_pos_right hcount (pow_pos (by omega) _)
 
-#print axioms weight66_bounds
 
 end ReflexivityWalk

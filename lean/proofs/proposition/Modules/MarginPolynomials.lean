@@ -96,7 +96,5 @@ theorem marginPolynomial_values {m : ℕ} (s : Signs66 (m+1)) (p : Fin (m+1) →
       linarith
     · simp
 
-#print axioms marginPolynomial_values
-#print axioms marginPolynomial_degree
 
 end ReflexivityWalk

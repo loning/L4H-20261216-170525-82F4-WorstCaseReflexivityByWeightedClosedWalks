@@ -153,6 +153,5 @@ theorem polygonalize_leftmost {m : ℕ} (hm : 2 ≤ m) (p : Fin (m+1) → Pt66)
     simpa only [Function.comp_apply, prependZero_zero, prependZero_succ] using hleft (σ j)
   · simpa only [Function.comp_apply, prependZero_zero, prependZero_succ] using hs
 
-#print axioms polygonalize_leftmost
 
 end ReflexivityWalk

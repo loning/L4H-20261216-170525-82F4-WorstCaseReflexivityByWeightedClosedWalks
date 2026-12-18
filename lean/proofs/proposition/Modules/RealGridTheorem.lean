@@ -113,16 +113,4 @@ theorem grid_case_of_geometry (m R : ℕ) (hm : 2 ≤ m) (hR : 1 ≤ R)
     (fun r hr => ⟨score r,hlocal r hr _ (hscore r hr),hscore r hr⟩)
     ⟨best,hv,grid_general hm' best hv,hscore best hv⟩
 
-theorem frozen_of_geometry
-    (orient : ∀ m, 2 ≤ m → orientationLaw m)
-    (bounded : ∀ m, 2 ≤ m → boundedUnitMargins m (2 ^ (2 ^ (80*(m+1))))) :
-    wishpool_target_prop := by
-  intro n hn
-  obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
-  have hm : 2 ≤ m := by omega
-  exact grid_case_of_geometry m _ hm (Nat.succ_le_of_lt (by positivity))
-    (orient m hm) (bounded m hm)
-
-#print axioms frozen_of_geometry
-
 end ReflexivityWalk

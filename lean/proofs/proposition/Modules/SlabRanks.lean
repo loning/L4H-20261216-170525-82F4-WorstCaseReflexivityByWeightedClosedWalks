@@ -65,6 +65,5 @@ theorem slab_rank {n : ℕ} (p : Fin n → Pt66) (x : ℝ)
     rw [← hh,card_map,Fin.card_Iio]
   rw [hcard]
 
-#print axioms slab_rank
 
 end ReflexivityWalk

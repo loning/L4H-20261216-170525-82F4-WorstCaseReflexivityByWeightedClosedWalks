@@ -78,8 +78,6 @@ theorem half_open_incoming {n : ℕ} (p : Fin n → Pt66) (v : Fin n)
     · simp [-finRotate_symm_apply, h, hz', hz.le, hz'.not_ge]
     · simp [-finRotate_symm_apply, h.not_gt, hz', hz.not_gt]
 
-#print axioms half_open_outgoing
-#print axioms half_open_incoming
 
 end ReflexivityWalk
 

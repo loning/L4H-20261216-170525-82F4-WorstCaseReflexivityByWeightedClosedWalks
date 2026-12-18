@@ -65,7 +65,6 @@ theorem turn_rounding_error {R : ℕ} (hR : 1 ≤ R) (a b c : Pt66)
   refine hsum.trans ?_
   nlinarith only [hmul, husq]
 
-#print axioms turn_rounding_error
 
 end ReflexivityWalk
 
@@ -146,6 +145,5 @@ theorem valid_roundGrid {n R : ℕ} (hR : 1 ≤ R)
     exact (rounded_turn_sign hR _ _ _ (hbounded i) (hbounded j) (hbounded k)
       (ht i j k hij hik hjk)).2
 
-#print axioms valid_roundGrid
 
 end ReflexivityWalk

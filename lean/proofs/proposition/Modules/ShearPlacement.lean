@@ -115,6 +115,5 @@ theorem polygonalize_general {m : ℕ} (hm : 2 ≤ m)
   obtain ⟨σ,hσ⟩ := (simple_reindex_input p' ρ).mp hh
   exact ⟨σ, (simple_shear (p ∘ σ) t).mp hσ⟩
 
-#print axioms polygonalize_general
 
 end ReflexivityWalk

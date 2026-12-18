@@ -147,6 +147,5 @@ theorem slab_sign {m : ℕ} (hm : 2 ≤ m) (p : Fin (m+1) → Pt66)
   have hk : 0 < k := Finset.card_pos.mpr h
   exact mul_pos (sub_pos.mpr hab) (alternating_heights_pos t (by omega) f fmono)
 
-#print axioms slab_sign
 
 end ReflexivityWalk

@@ -52,6 +52,5 @@ theorem section_intersects_even {n : ℕ} (p : Fin n → Pt66) (x : ℝ)
     intro i hi hj
     exact (Finset.mem_filter.mp hi).2.1.not_gt (Finset.mem_filter.mp hj).2.2
 
-#print axioms section_intersects_even
 
 end ReflexivityWalk

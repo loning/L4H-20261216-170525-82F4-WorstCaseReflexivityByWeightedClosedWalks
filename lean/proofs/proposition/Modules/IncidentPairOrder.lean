@@ -53,7 +53,5 @@ theorem incident_order_left {n : ℕ} (p : Fin n → Pt66) (v : Fin n)
   have he := sub_neg.mpr hx
   simp [he, he.not_gt, sub_pos]
 
-#print axioms incident_order_left
-#print axioms incident_order_right
 
 end ReflexivityWalk

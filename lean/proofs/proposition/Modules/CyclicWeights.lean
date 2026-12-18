@@ -77,6 +77,5 @@ theorem total66_cyclic (m b : ℕ) (s : Signs66 (m + 1))
     simp [Finset.eq_univ_iff_forall, Function.Surjective]
   simp only [hu, ← pathProduct_cyclic, h0, ht]
 
-#print axioms total66_cyclic
 
 end ReflexivityWalk

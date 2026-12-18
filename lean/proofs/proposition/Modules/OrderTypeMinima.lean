@@ -53,6 +53,5 @@ theorem minimum_under_same_signs {n k : ℕ} (hn : 3 ≤ n) (p q : Fin n → Pt6
   rw [← (commute σ hs hσpos).2,hσ] at hlk
   exact (le_antisymm hkl hlk) ▸ hl
 
-#print axioms minimum_under_same_signs
 
 end ReflexivityWalk

@@ -93,7 +93,5 @@ theorem unit_margin_scale {m : ℕ} (p : Fin (m+1) → Pt66)
     apply Bool.eq_iff_iff.mpr
     simp only [realSigns, decide_eq_true_eq, turn_scale, mul_pos_iff_of_pos_left (sq_pos_of_pos hlp)]
 
-#print axioms minimum_shear
-#print axioms unit_margin_scale
 
 end ReflexivityWalk

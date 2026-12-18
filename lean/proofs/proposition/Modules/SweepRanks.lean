@@ -67,7 +67,5 @@ theorem spans_cut_eventually {n : ℕ} (p : Fin n → Pt66) (i : Fin n) (x : ℝ
   filter_upwards [localSign _ hi, localSign _ hj] with y h₁ h₂
   simp only [crossesLine, rises, falls, h₁.1, h₁.2, h₂.1, h₂.2]
 
-#print axioms height_order_near_cut
-#print axioms spans_cut_eventually
 
 end ReflexivityWalk

@@ -83,7 +83,5 @@ theorem radial_disjoint_segment (o a b c : Pt66)
   rw [hzu, hrad] at hloc
   exact houter.elim (not_le_of_gt hloc.1) (not_le_of_gt hloc.2)
 
-#print axioms slope_segments_disjoint
-#print axioms radial_disjoint_segment
 
 end ReflexivityWalk

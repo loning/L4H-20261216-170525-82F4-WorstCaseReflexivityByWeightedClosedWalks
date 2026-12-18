@@ -85,6 +85,5 @@ theorem orientationLaw_proved (m : ℕ) (hm : 2 ≤ m) :
     subst i
     simpa only [turnsLeft,realSigns,decide_eq_true_eq,next_before,Function.comp_apply] using hh
 
-#print axioms orientationLaw_proved
 
 end ReflexivityWalk

@@ -87,6 +87,5 @@ theorem plane_cycleGraph {n : ℕ} (hn : 3 ≤ n) (p : Fin n → Pt66) (hp : gen
       · exact Or.inr (Or.inl hb)
     · exact Or.inl ha
 
-#print axioms plane_cycleGraph
 
 end ReflexivityWalk

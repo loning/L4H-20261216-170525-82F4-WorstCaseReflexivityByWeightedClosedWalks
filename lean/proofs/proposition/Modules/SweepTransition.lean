@@ -57,7 +57,5 @@ theorem rank_parity_of_local_counts {ι : Type*} [DecidableEq ι]
   rw [hdecomp _ hkeepOld, hdecomp _ hkeepNew]
   omega
 
-#print axioms rank_parity_at_event
-#print axioms rank_parity_of_local_counts
 
 end ReflexivityWalk

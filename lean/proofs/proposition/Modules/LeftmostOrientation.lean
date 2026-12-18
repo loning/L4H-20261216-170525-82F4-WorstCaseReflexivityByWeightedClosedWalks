@@ -90,6 +90,5 @@ theorem leftmost_area_distinct {m : ℕ} (hm : 2 ≤ m) (p : Fin (m+1) → Pt66)
   have h := area_sign_parity hm p hp hx hs
   exact ⟨h.1,h.2.trans (by rw [hpar]; exact rank.trans hturn)⟩
 
-#print axioms leftmost_area_distinct
 
 end ReflexivityWalk

@@ -74,6 +74,5 @@ theorem turn_roundGrid {R : ℕ} (hR : 1 ≤ R) (a b c : Pt66)
   field_simp
   ring
 
-#print axioms turn_roundGrid
 
 end ReflexivityWalk

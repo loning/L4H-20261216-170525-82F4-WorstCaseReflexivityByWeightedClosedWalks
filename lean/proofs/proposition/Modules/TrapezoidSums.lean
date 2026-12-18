@@ -60,6 +60,5 @@ theorem area_sum_trap {n : ℕ} (p : Fin n → Pt66) (h : ∀ i, (p i).1 ≠ (p 
   simp_rw [edge_trapezoid_rewrite _ _ (h _)]
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hcancel, sub_self, zero_sub, neg_neg]
 
-#print axioms area_sum_trap
 
 end ReflexivityWalk

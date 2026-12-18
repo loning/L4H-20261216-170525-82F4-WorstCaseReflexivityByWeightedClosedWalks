@@ -53,6 +53,5 @@ theorem total66_surviving_walks (m b : ℕ) (s : Signs66 (m + 1))
     (alternating_walk_sum (fun w : Arc66 (m + 1) × (Fin m → Arc66 (m + 1)) =>
       middleVertices m w.1 w.2) (fun w => pathProduct (step66 b s g Finset.univ) w.1 m w.1 w.2))
 
-#print axioms total66_surviving_walks
 
 end ReflexivityWalk

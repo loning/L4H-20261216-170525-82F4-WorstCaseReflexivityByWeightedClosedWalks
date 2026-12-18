@@ -62,7 +62,6 @@ theorem half_rank_stable_nonincident {n : ℕ}
   filter_upwards [Filter.eventually_all.mpr each] with z hz
   exact Finset.ext hz
 
-#print axioms half_rank_stable_nonincident
 
 end ReflexivityWalk
 
@@ -142,6 +141,5 @@ theorem half_rank_parity_near_vertex {n : ℕ} (hn : 3 ≤ n)
       simp [hlow,hzl,ha,hb,ha.not_gt,hb.not_gt]
   · simp [hlow]
 
-#print axioms half_rank_parity_near_vertex
 
 end ReflexivityWalk

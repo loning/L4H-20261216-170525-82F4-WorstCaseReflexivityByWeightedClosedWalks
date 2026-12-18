@@ -73,7 +73,6 @@ theorem slab_trap_sum {m : ℕ} (X : Fin (m+1) → ℝ) (hX : StrictMono X)
   · rw [← hb]
     exact no_gridpoint_between hX j jb
 
-#print axioms slab_trap_sum
 
 end ReflexivityWalk
 
@@ -145,6 +144,5 @@ theorem area_sum_slabs {n m : ℕ} (p : Fin n → Pt66) (X : Fin (m+1) → ℝ)
   intro i _
   exact (sum_slabTerm_edge X hX _ _ (covers i) (covers (next66 i)) (hne i)).symm
 
-#print axioms area_sum_slabs
 
 end ReflexivityWalk

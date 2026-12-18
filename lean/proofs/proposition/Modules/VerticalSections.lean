@@ -96,6 +96,5 @@ theorem section_order_constant (a b c d : Pt66) (x y : ℝ)
     linarith only [hz]
   exact ⟨no_switch x y xa xb xc xd ya yb yc yd, no_switch y x ya yb yc yd xa xb xc xd⟩
 
-#print axioms section_order_constant
 
 end ReflexivityWalk

@@ -65,7 +65,5 @@ theorem alternating_heights_pos (m : ℕ) (hm : 0 < m) (f : Fin (2*m) → ℝ)
   change 2*j.val ≤ 2*j.val+1
   omega
 
-#print axioms alternating_heights_nonneg
-#print axioms alternating_heights_pos
 
 end ReflexivityWalk

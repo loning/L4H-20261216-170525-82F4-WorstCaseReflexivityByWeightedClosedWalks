@@ -62,6 +62,5 @@ theorem weight_bounds_of_positive_cycles (m w : ℕ) (hn : 3 ≤ m+1)
     exact ⟨cycleGraph σ, σ, plane_cycleGraph hn p hp σ hs,
       admits_cycleGraph hn (realSigns p) σ ((orientation σ hs).mpr hpos), by omega⟩
 
-#print axioms weight_bounds_of_positive_cycles
 
 end ReflexivityWalk

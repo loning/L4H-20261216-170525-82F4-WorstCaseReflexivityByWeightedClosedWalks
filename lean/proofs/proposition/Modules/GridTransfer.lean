@@ -1,5 +1,5 @@
 import OrderTypeMinima
-import RadiusArithmetic
+import Mathlib.Tactic
 
 namespace ReflexivityWalk
 
@@ -53,7 +53,5 @@ theorem bounds_of_grid_max {n w k : ℕ}
     obtain ⟨σ,hs,_⟩ := hm.1
     exact ⟨gridInReal ∘ q,hg,σ,hs,hm.2⟩
 
-#print axioms scan_achieves_grid_max
-#print axioms bounds_of_grid_max
 
 end ReflexivityWalk

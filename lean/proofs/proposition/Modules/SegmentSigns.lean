@@ -84,7 +84,6 @@ theorem intersection_iff_opposite_turns (a b c d : Pt66)
     refine ⟨betweenPoint a b u, (mem_segment_iff_between _ _ _).mpr ⟨u,hu,hu',rfl⟩,
       (mem_segment_iff_between _ _ _).mpr ⟨v,hv,hv',e.symm⟩⟩
 
-#print axioms intersection_iff_opposite_turns
 
 end ReflexivityWalk
 

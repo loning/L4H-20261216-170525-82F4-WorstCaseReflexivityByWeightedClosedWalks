@@ -85,6 +85,5 @@ theorem simple_of_plane_arcs {n : ℕ} (hn : 3 ≤ n) (p : Fin n → Pt66)
     exact next_next_ne_self hn j (h1 ▸ h2)
   exact arc_disjoint_of_plane p hp g hg (hm i) (hm j) hne hrev
 
-#print axioms simple_of_plane_arcs
 
 end ReflexivityWalk

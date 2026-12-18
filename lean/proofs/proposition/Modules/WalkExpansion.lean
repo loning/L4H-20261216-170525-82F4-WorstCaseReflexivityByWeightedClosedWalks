@@ -86,8 +86,5 @@ theorem pow_apply_sum_path {α R : Type*} [Fintype α] [DecidableEq α] [Semirin
       _ = _ := (Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (m + 1) => α)).symm
         _ term (fun w => rfl)).symm
 
-#print axioms coefficient
-#print axioms alternating_walk_sum
-#print axioms pow_apply_sum_path
 
 end ReflexivityWalk
