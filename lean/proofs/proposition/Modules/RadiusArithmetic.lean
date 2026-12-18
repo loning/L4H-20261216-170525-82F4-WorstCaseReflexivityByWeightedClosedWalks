@@ -10,9 +10,9 @@ private theorem bits_le (x : ℕ) : bits x ≤ x + 1 :=
 
 /-- A coarse upper bound for the square of the radius in Basu–Roy, Theorem 4.
 The input bound is kept separately so that both the statement and the
-degree-four sum-of-squares application use the same estimate. -/
-theorem squared_radius_bound (n d s : ℕ) (hn : 3 ≤ n)
-    (hd : d ≤ 4) (hs : s ≤ n^3) :
+degree-four sum-of-squares application use the same estimate, with up to four bits per input coefficient. -/
+theorem squared_radius_bound (n d s τ : ℕ) (hn : 3 ≤ n)
+    (hd : d ≤ 4) (hs : s ≤ n^3) (hτbits : τ ≤ 4) :
     let k := 2 * n
     let d' := max (2*(d+1)) 6
     let D := k*d' - 2*(k-1)
@@ -20,7 +20,7 @@ theorem squared_radius_bound (n d s : ℕ) (hn : 3 ≤ n)
     let ρ := D*(k*bits (d+1) + bits d' + 1 + 4*bits (2*D+1) + bits N) -
       2*bits (2*D+1)
     let ρ' := (2*k-2)*bits N + k*bits k + 2*bits (2*D*N+1) + 1
-    let τ' := 2*N*D*(4 + k*bits (d+1) + bits s) + N*(ρ+ρ')
+    let τ' := 2*N*D*(2*τ + k*bits (d+1) + bits s) + N*(ρ+ρ')
     (2*D*N*(2*N-1)+1) * 2^((2*N-1)*τ' + N^2*bits (N+1)) ≤
       2 ^ (2 ^ (80*n)) := by
   dsimp
@@ -32,7 +32,7 @@ theorem squared_radius_bound (n d s : ℕ) (hn : 3 ≤ n)
   let ρ := D*(k*bits (d+1) + bits q + 1 + 4*bits (2*D+1) + bits N) -
       2*bits (2*D+1)
   let ρ' := (2*k-2)*bits N + k*bits k + 2*bits (2*D*N+1) + 1
-  let τ' := 2*N*D*(4 + k*bits (d+1) + bits s) + N*(ρ+ρ')
+  let τ' := 2*N*D*(2*τ + k*bits (d+1) + bits s) + N*(ρ+ρ')
   change (2*D*N*(2*N-1)+1) * 2^((2*N-1)*τ' + N^2*bits (N+1)) ≤
       2 ^ (2 ^ (80*n))
   have hU : 64 ≤ U := Nat.pow_le_pow_right (show 0 < (2:ℕ) by decide) (by omega : 6 ≤ 10*n)
@@ -82,9 +82,9 @@ theorem squared_radius_bound (n d s : ℕ) (hn : 3 ≤ n)
     nlinarith only [hρ, hρ', show 64 ≤ U from hU,
       Nat.mul_le_mul_left (U^2) hU, Nat.mul_le_mul_left U hU]
   have hτ : τ' ≤ U^6 := by
-    have h₁ : 4+k*bits (d+1)+bits s ≤ 2*U^3 := by
+    have h₁ : 2*τ+k*bits (d+1)+bits s ≤ 2*U^3 := by
       have h := Nat.mul_le_mul hkp hbd
-      nlinarith only [h, hbs, Nat.mul_le_mul_left (U^2) hU,
+      nlinarith only [h, hbs, hτbits, Nat.mul_le_mul_left (U^2) hU,
         Nat.mul_le_mul_left U hU, hU]
     have h₂ := Nat.mul_le_mul (Nat.mul_le_mul_left 2 (hpoly hN hD)) h₁
     have h₃ := Nat.mul_le_mul hN hsum
